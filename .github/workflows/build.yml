@@ -31,7 +31,6 @@ jobs:
 
       - name: Generate Keystore & Sign Release APK
         run: |
-          # Temporary release keystore generate karna (agar secrets set nahi hain)
           keytool -genkeypair -v \
             -keystore release-key.jks \
             -keyalg RSA \
@@ -42,11 +41,17 @@ jobs:
             -keypass android123 \
             -dname "CN=Jarvis, OU=Dev, O=Android, L=Sumbal, S=JK, C=IN"
 
-          # Android SDK build-tools se apksigner dhoondhna
           APKSIGNER=$(find $ANDROID_HOME/build-tools -name "apksigner" | sort -V | tail -n 1)
-          UNSIGNED_APK=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          UNSIGNED_APK=$(find . -path "*/build/outputs/apk/*" -name "*.apk" | head -n 1)
 
-          # APK ko sign karke final file banana
+          if [ -z "$UNSIGNED_APK" ]; then
+            echo "No APK found!"
+            find . -name "*.apk"
+            exit 1
+          fi
+
+          echo "Found APK: $UNSIGNED_APK"
+
           $APKSIGNER sign \
             --ks release-key.jks \
             --ks-pass pass:android123 \
