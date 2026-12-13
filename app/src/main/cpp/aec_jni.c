@@ -1,5 +1,6 @@
 // JNI bridge to SpeexDSP's echo canceller and residual-echo suppressor (audio/EchoCanceller.kt).
 #include <jni.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include "speex/speex_echo.h"
 #include "speex/speex_preprocess.h"

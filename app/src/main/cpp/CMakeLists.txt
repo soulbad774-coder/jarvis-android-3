@@ -11,7 +11,7 @@ add_library(jarvis_aec SHARED
     speexdsp/kiss_fft.c
     speexdsp/kiss_fftr.c)
 target_include_directories(jarvis_aec PRIVATE speexdsp speexdsp/include)
-target_compile_definitions(jarvis_aec PRIVATE HAVE_CONFIG_H)
+target_compile_definitions(jarvis_aec PRIVATE FLOATING_POINT USE_KISS_FFT EXPORT=)
 target_compile_options(jarvis_aec PRIVATE -O2 -ffast-math -Wno-unused-parameter)
 target_link_libraries(jarvis_aec m)
 # 16 KB pages (newer Android versions require it for native libraries).
